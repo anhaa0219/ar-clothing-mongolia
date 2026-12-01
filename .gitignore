@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# claude: designs and plans are committed; only personal settings stay local
+.claude/settings.local.json

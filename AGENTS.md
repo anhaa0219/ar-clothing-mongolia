@@ -132,7 +132,12 @@ drizzle.config.ts
 - If a key gets pushed, make a new key right away. Deleting the commit is not enough.
 - Use one shared team account per service, not personal accounts.
 
-## 8. Before opening a PR
+## 8. Designs and plans
+
+- Save every design (spec) in `.claude/designs/YYYY-MM-DD-<topic>-design.md` and every build plan in `.claude/plans/`.
+  This replaces any default docs location a tool or skill suggests. Commit them; never gitignore them.
+
+## 9. Before opening a PR
 
 - [ ] Latest `main` is merged into your branch, with any conflicts fixed
 - [ ] `npm run lint` and `npm run build` pass

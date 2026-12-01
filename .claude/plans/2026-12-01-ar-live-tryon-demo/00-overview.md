@@ -15,7 +15,7 @@ on the CPU (linear blend skinning) and draws it with Three.js. None of the per-f
 Drizzle ORM + postgres-js, Supabase (Postgres, Storage), zod, three, @mediapipe/tasks-vision, Vitest ·
 Python 3.11, uv, FastAPI, rembg, transformers + torch (CPU), numpy, scipy, Pillow, pytest.
 
-**Spec:** `docs/superpowers/specs/2026-12-01-ar-live-tryon-demo-design.md`
+**Spec:** `.claude/designs/2026-12-01-ar-live-tryon-demo-design.md`
 
 **Plan files** (split to respect the 150-line rule):
 `01-foundation.md` (Tasks 1–2) · `02-prep-geometry.md` (3) · `03-prep-api.md` (4) · `04-upload.md` (5–6) ·
