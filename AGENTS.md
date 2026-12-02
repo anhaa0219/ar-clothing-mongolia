@@ -21,6 +21,8 @@ Team standards: https://pinebaatars-stack.pineconegpt1.workers.dev/standards
 - **Every route folder has its own `_component/` and `_feature/`** (see section 3).
 - **No `any`.** No `console.log` in commits (`console.error` is fine).
 - **Never commit to `main`.** Every change goes through a PR approved by at least 1 teammate.
+- **Design, then plan, then build.** Every teammate uses their AI agent to write a design and a
+  build plan before any code (see section 8). No code without a saved design and plan.
 
 ## 2. Stack
 
@@ -139,6 +141,7 @@ drizzle.config.ts
 
 ## 9. Before opening a PR
 
+- [ ] The design and plan for this work are saved in `.claude/designs/` and `.claude/plans/`
 - [ ] Latest `main` is merged into your branch, with any conflicts fixed
 - [ ] `npm run lint` and `npm run build` pass
 - [ ] No file is over 150 lines
