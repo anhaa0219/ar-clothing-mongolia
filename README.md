@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AR Fashion: Live Try-On Demo
 
-## Getting Started
+A web demo where visitors see clothes on themselves through their camera, live.
 
-First, run the development server:
+- **Add clothes:** upload a front-view garment photo. A Python service (`services/garment-prep`)
+  cuts it out, finds the sleeves and legs with an AI model, and marks bend points.
+- **Try it on (live):** the browser tracks the body with MediaPipe Pose and bends the garment
+  with the arms and legs at 30–60 fps. Camera video never leaves the device.
+- **Feedback:** visitors rate the demo; answers are saved without names or images.
+
+Stack: Next.js 16, React 19, TypeScript, Tailwind v4, Drizzle + Supabase, Three.js,
+MediaPipe Tasks Vision, and FastAPI (Python 3.11, uv) for garment prep.
+
+## Run it locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+cp .env.example .env.local      # fill in the values
+npm install
+npm run dev                     # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Add clothes also needs the prep service:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+cd services/garment-prep
+uv run uvicorn app:app --port 8000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Checks
 
-## Learn More
+```bash
+npm test && npm run lint && npm run typecheck && npm run build
+cd services/garment-prep && uv run pytest -q
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Docs
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Booth setup and forum-day steps: [docs/booth-runbook.md](docs/booth-runbook.md)
+- Design: [.claude/designs/2026-12-01-ar-live-tryon-demo-design.md](.claude/designs/2026-12-01-ar-live-tryon-demo-design.md)
+- Build plan: [.claude/plans/2026-12-01-ar-live-tryon-demo/](.claude/plans/2026-12-01-ar-live-tryon-demo/00-overview.md)
+- Team rules: [AGENTS.md](AGENTS.md)

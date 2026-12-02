@@ -1,0 +1,26 @@
+[project]
+name = "garment-prep"
+version = "0.1.0"
+description = "Prepares garment photos for the AR try-on demo: cut-out, part regions and bend points."
+requires-python = "==3.11.*"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "python-multipart",
+    "pillow",
+    "numpy",
+    "scipy",
+    "rembg[cpu]",
+    "transformers",
+    "torch",
+]
+
+[dependency-groups]
+dev = ["pytest", "httpx"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
