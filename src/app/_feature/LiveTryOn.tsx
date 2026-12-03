@@ -18,8 +18,8 @@ export async function LiveTryOn() {
   const { garments, loadFailed } = await loadGarments();
   return (
     <section className="flex flex-col gap-4">
-      <SectionHeading step={2} title="Try it on (live)" />
-      {loadFailed && <p className="text-sm text-red-600">Clothes could not load right now. Refresh to try again.</p>}
+      <SectionHeading step={2} title="Өмсөж үзэх (шууд)" />
+      {loadFailed && <p className="text-sm text-red-600">Хувцаснуудыг одоогоор ачаалж чадсангүй. Хуудсаа дахин ачаална уу.</p>}
       <TryOnStage garments={garments} />
     </section>
   );

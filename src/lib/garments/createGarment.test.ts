@@ -38,7 +38,7 @@ describe('createGarment', () => {
   it('marks the garment failed when prep fails', async () => { // Review Focus 5
     const d = fakeDeps();
     d.requestPrep.mockRejectedValue(new PrepError('timeout'));
-    expect(await createGarment(input, d)).toEqual({ ok: false, error: 'Try a clearer photo on a plain background' });
+    expect(await createGarment(input, d)).toEqual({ ok: false, error: 'Энгийн дэвсгэр дээр илүү тод зураг авна уу' });
     expect(d.markFailed).toHaveBeenCalledWith('g1');
   });
 });

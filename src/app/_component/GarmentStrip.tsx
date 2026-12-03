@@ -9,7 +9,7 @@ type GarmentStripProps = {
 
 export function GarmentStrip({ garments, selectedIds, onToggle }: GarmentStripProps) {
   if (garments.length === 0) {
-    return <p className="text-sm text-zinc-500">No clothes yet. Add one above.</p>;
+    return <p className="text-sm text-zinc-500">Одоогоор хувцас алга байна.</p>;
   }
   return (
     <ul className="flex gap-3 overflow-x-auto pb-1 md:max-h-[34rem] md:flex-col md:overflow-x-visible md:overflow-y-auto md:pb-0">
@@ -35,7 +35,7 @@ export function GarmentStrip({ garments, selectedIds, onToggle }: GarmentStripPr
               />
               <span className="line-clamp-1">{garment.name}</span>
               {garment.category === 'shoes' && (
-                <span className="rounded-full bg-amber-100 px-1.5 text-[10px] font-medium text-amber-900">Experimental</span>
+                <span className="rounded-full bg-amber-100 px-1.5 text-[10px] font-medium text-amber-900">Туршилтын</span>
               )}
             </button>
           </li>

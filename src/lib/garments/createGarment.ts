@@ -14,7 +14,7 @@ export type CreateGarmentDeps = {
 
 export type CreateGarmentResult = { ok: true; garment: Garment } | { ok: false; error: string };
 
-export const PREP_FAILED_MESSAGE = 'Try a clearer photo on a plain background';
+export const PREP_FAILED_MESSAGE = 'Энгийн дэвсгэр дээр илүү тод зураг авна уу';
 
 const EXTENSION: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
 

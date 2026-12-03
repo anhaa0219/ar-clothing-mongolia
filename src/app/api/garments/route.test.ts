@@ -15,7 +15,7 @@ describe('POST /api/garments', () => {
     vi.stubEnv('PREP_SERVICE_URL', '');
     const res = await post(new FormData());
     expect(res.status).toBe(503);
-    expect(await res.json()).toEqual({ error: 'Adding clothes only works on the booth laptop' });
+    expect(await res.json()).toEqual({ error: 'Хувцас нэмэх нь зөвхөн стендийн компьютер дээр ажиллана' });
   });
 
   it('rejects a wrong passcode', async () => {
@@ -23,6 +23,6 @@ describe('POST /api/garments', () => {
     vi.stubEnv('UPLOAD_PASSCODE', 'secret');
     const res = await post(form({ image: jpg(10), name: 'Tee', category: 'top', passcode: 'nope' }));
     expect(res.status).toBe(401);
-    expect(await res.json()).toEqual({ error: 'Wrong passcode' });
+    expect(await res.json()).toEqual({ error: 'Нууц код буруу байна' });
   });
 });

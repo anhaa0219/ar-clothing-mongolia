@@ -3,8 +3,8 @@ import type { Framing, TrackingState } from '@/types/tryon';
 type TrackingHintProps = { tracking: TrackingState; framing: Framing };
 
 const HINTS: Record<Framing, string> = {
-  upper: 'Step back so your shoulders are visible',
-  full: 'Step back so your whole body is visible',
+  upper: 'Мөр тань харагдахаар хойшоо зай аваарай',
+  full: 'Бүх бие тань харагдахаар хойшоо зай аваарай',
 };
 
 export function TrackingHint({ tracking, framing }: TrackingHintProps) {

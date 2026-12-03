@@ -8,14 +8,14 @@ import { parseUploadForm } from '@/lib/garments/validation';
 export async function POST(request: Request): Promise<Response> {
   const baseUrl = process.env.PREP_SERVICE_URL;
   if (!baseUrl) {
-    return Response.json({ error: 'Adding clothes only works on the booth laptop' }, { status: 503 });
+    return Response.json({ error: 'Хувцас нэмэх нь зөвхөн стендийн компьютер дээр ажиллана' }, { status: 503 });
   }
 
   let form: FormData;
   try {
     form = await request.formData();
   } catch {
-    return Response.json({ error: 'Send the photo as a form upload' }, { status: 400 });
+    return Response.json({ error: 'Зургаа маягтаар илгээнэ үү' }, { status: 400 });
   }
 
   const parsed = parseUploadForm(form, process.env.UPLOAD_PASSCODE ?? '');

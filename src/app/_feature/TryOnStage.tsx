@@ -8,8 +8,8 @@ import type { EngineStats } from '@/types/tryon';
 import { FpsBadge, GarmentStrip, TrackingHint } from '../_component';
 import { FeedbackSheet } from './FeedbackSheet';
 
-const CAMERA_BLOCKED = 'Camera is blocked. Allow camera access in your browser settings.';
-const START_FAILED = 'The camera could not start. Reload the page to try again.';
+const CAMERA_BLOCKED = 'Камер хаалттай байна. Хөтчийн тохиргооноос камер ашиглахыг зөвшөөрнө үү.';
+const START_FAILED = 'Камер асаж чадсангүй. Хуудсаа дахин ачаална уу.';
 
 type TryOnStageProps = { garments: Garment[] };
 

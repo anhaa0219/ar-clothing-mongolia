@@ -73,8 +73,9 @@ PREP_SERVICE_URL=http://localhost:8000
 
 ## What visitors see, and what to say
 
-- **"Step back so your shoulders are visible"** (or "whole body"): the tracker can't see the
-  points the garment needs. Move back to the floor mark.
+- **"Мөр тань харагдахаар хойшоо зай аваарай"** (or **"Бүх бие тань…"**, "step back so your
+  shoulders / whole body are visible"): the tracker can't see the points the garment needs.
+  Move back to the floor mark.
 - **Turning sideways** squeezes the garment. We only have a front photo, so that's expected.
 - **Arms in front of the body** go behind the garment. That's a known limit of this version.
 - Logos read reversed because the view is a mirror.

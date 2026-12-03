@@ -12,7 +12,7 @@ describe('POST /api/feedback', () => {
   it('rejects an answer without a rating', async () => {
     const res = await post({ lookedReal: 'yes', deviceType: 'desktop', garmentId: null, avgFps: null });
     expect(res.status).toBe(400);
-    expect(await res.json()).toEqual({ error: 'Please pick a rating' });
+    expect(await res.json()).toEqual({ error: 'Үнэлгээ сонгоно уу' });
     expect(insertFeedback).not.toHaveBeenCalled();
   });
 

@@ -13,11 +13,11 @@ export type UploadParse = { ok: true; data: UploadInput } | { ok: false; status:
 
 const uploadSchema = z.object({
   image: z
-    .instanceof(File, { message: 'Choose a photo' })
-    .refine((file) => IMAGE_TYPES.includes(file.type), 'Use a JPG, PNG or WebP photo')
-    .refine((file) => file.size <= MAX_UPLOAD_BYTES, 'Photo must be under 10 MB'),
-  name: z.string().trim().min(1, 'Give the garment a name').max(60, 'Keep the name under 60 characters'),
-  category: z.enum(CATEGORIES, { message: 'Pick a garment type' }),
+    .instanceof(File, { message: 'Зураг сонгоно уу' })
+    .refine((file) => IMAGE_TYPES.includes(file.type), 'JPG, PNG эсвэл WebP зураг ашиглана уу')
+    .refine((file) => file.size <= MAX_UPLOAD_BYTES, 'Зураг 10 MB-аас бага байх ёстой'),
+  name: z.string().trim().min(1, 'Хувцсанд нэр өгнө үү').max(60, 'Нэр 60 тэмдэгтээс урт байж болохгүй'),
+  category: z.enum(CATEGORIES, { message: 'Хувцасны төрлөө сонгоно уу' }),
 });
 
 function passcodeMatches(given: string, expected: string): boolean {
@@ -30,7 +30,7 @@ function passcodeMatches(given: string, expected: string): boolean {
 export function parseUploadForm(form: FormData, expectedPasscode: string): UploadParse {
   const passcode = form.get('passcode');
   if (typeof passcode !== 'string' || !passcodeMatches(passcode, expectedPasscode)) {
-    return { ok: false, status: 401, error: 'Wrong passcode' };
+    return { ok: false, status: 401, error: 'Нууц код буруу байна' };
   }
   const parsed = uploadSchema.safeParse({
     image: form.get('image'),
@@ -38,7 +38,7 @@ export function parseUploadForm(form: FormData, expectedPasscode: string): Uploa
     category: form.get('category'),
   });
   if (!parsed.success) {
-    return { ok: false, status: 400, error: parsed.error.issues[0]?.message ?? 'Check the form' };
+    return { ok: false, status: 400, error: parsed.error.issues[0]?.message ?? 'Маягтаа шалгана уу' };
   }
   return { ok: true, data: parsed.data };
 }

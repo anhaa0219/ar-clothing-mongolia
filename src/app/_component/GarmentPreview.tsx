@@ -26,7 +26,7 @@ export function GarmentPreview({ garment }: GarmentPreviewProps) {
         ))}
       </div>
       <figcaption className="text-sm text-zinc-500">
-        {garment.name} · {points.length} bend points
+        {garment.name} · {points.length} нугалах цэг
       </figcaption>
     </figure>
   );
